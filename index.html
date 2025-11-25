@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Your Name</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f5fb;
+      color: #1f2933;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      padding: 24px 24px 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .role {
+      font-size: 1rem;
+      color: #4b5563;
+      min-height: 1.4em;
+    }
+
+    .contact {
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .contact a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      margin-top: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #374151;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      transform: translateY(-1px);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .summary {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .card {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 12px 14px;
+      background: #f9fafb;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .skill-search {
+      margin-bottom: 10px;
+    }
+
+    .skill-search label {
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 4px;
+      color: #4b5563;
+    }
+
+    .skill-search input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .skill-search input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease, border 0.15s ease;
+    }
+
+    .chip.hidden {
+      opacity: 0.15;
+      transform: scale(0.96);
+    }
+
+    .chip-strong {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    footer {
+      margin-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 10px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .contact {
+        text-align: left;
+      }
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="profile">
+        <div class="name">Abhijna TD</div>
+        <div class="role" id="roleText"></div>
+      </div>
+      <div class="contact">
+        <div>📍 Shivamogga, India</div>
+        <div>📧 <a href="abhijnatd@gmail.com">abhijnatd@gmail.com</a></div>
+        <div>📱 +91-9019998443</div>
+        <div>🌐 <a href="https://your-portfolio.com" target="_blank">your-portfolio.com</a></div>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-section="about">About</button>
+      <button class="nav-btn" data-section="skills">Skills</button>
+      <button class="nav-btn" data-section="projects">Projects</button>
+      <button class="nav-btn" data-section="education">Education</button>
+    </nav>
+
+    <main>
+      <!-- ABOUT -->
+      <section id="about" class="section active">
+        <h2 class="section-title">About Me</h2>
+        <p class="summary">
+          I am a motivated B.E. student with a strong interest in software development and problem solving.
+          I enjoy building simple, clean web pages and improving my skills in C, Java, Python, and data structures.
+          Looking for internship or entry-level opportunities where I can learn and contribute to real-world projects.
+        </p>
+
+        <div class="two-column">
+          <div class="card">
+            <div class="card-title">Strengths</div>
+            <ul>
+              <li>Strong fundamentals in programming and logic building</li>
+              <li>Good understanding of OOP concepts</li>
+              <li>Quick learner with strong curiosity</li>
+              <li>Comfortable working in a team or individually</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Interests</div>
+            <ul>
+              <li>Web development (HTML, CSS, JS)</li>
+              <li>Data structures and algorithms in C</li>
+              <li>Database design using SQL</li>
+              <li>Watching tech videos & playing football/cricket</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section">
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skill-search">
+          <label for="skillSearch">Search skills (eg: “Java”, “SQL”):</label>
+          <input
+            type="text"
+            id="skillSearch"
+            placeholder="Start typing to highlight matching skills..."
+          />
+        </div>
+
+        <div class="card">
+          <div class="card-title">Programming Languages</div>
+          <div class="chip-list" id="skillsList">
+            <span class="chip chip-strong" data-skill="c">C</span>
+            <span class="chip" data-skill="c++">C++</span>
+            <span class="chip chip-strong" data-skill="java">Java</span>
+            <span class="chip" data-skill="python">Python</span>
+            <span class="chip" data-skill="javascript js">JavaScript (JS)</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 10px;">
+          <div class="card-title">Web Technologies & Tools</div>
+          <div class="chip-list">
+            <span class="chip chip-strong" data-skill="html">HTML</span>
+            <span class="chip chip-strong" data-skill="css">CSS</span>
+            <span class="chip" data-skill="responsive design">Responsive Design</span>
+            <span class="chip" data-skill="git github">Git & GitHub</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 10px;">
+          <div class="card-title">Databases & CS Fundamentals</div>
+          <div class="chip-list">
+            <span class="chip chip-strong" data-skill="sql">SQL</span>
+            <span class="chip" data-skill="mysql">MySQL</span>
+            <span class="chip chip-strong" data-skill="dsa data structures algorithms">DSA in C</span>
+            <span class="chip" data-skill="os operating systems">Operating Systems Basics</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="card">
+          <div class="card-title">Student Portfolio Website</div>
+          <div class="card-subtitle">HTML, CSS, JavaScript</div>
+          <div class="card-meta">Solo Project</div>
+          <ul>
+            <li>Created a clean single-page portfolio to showcase skills, education, and projects.</li>
+            <li>Implemented smooth navigation between sections using JavaScript.</li>
+            <li>Used responsive design so the site works on mobile and desktop screens.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top: 10px;">
+          <div class="card-title">Simple Student Database CLI App</div>
+          <div class="card-subtitle">C, File Handling</div>
+          <div class="card-meta">Academic Mini Project</div>
+          <ul>
+            <li>Developed a console-based application to add, update and search student records.</li>
+            <li>Practiced using file handling in C to store data persistently.</li>
+            <li>Focused on clean code structure and basic error handling.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="section">
+        <h2 class="section-title">Education</h2>
+
+        <div class="card">
+          <div class="card-title">Bachelor of Engineering (B.E)</div>
+          <div class="card-subtitle">Your College Name, Branch (e.g., CSE)</div>
+          <div class="card-meta">2023 – Present | Current CGPA: 8.0 (example)</div>
+          <ul>
+            <li>Relevant coursework: Data Structures, OOP, DBMS, Operating Systems.</li>
+            <li>Participated in coding contests and technical events.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top: 10px;">
+          <div class="card-title">Pre-University / 12th</div>
+          <div class="card-subtitle">Your PU/School Name</div>
+          <div class="card-meta">Year of Passing: 2023 | Percentage: 85% (example)</div>
+        </div>
+
+        <div class="card" style="margin-top: 10px;">
+          <div class="card-title">10th Standard</div>
+          <div class="card-subtitle">Your School Name</div>
+          <div class="card-meta">Year of Passing: 2021 | Percentage: 90% (example)</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Abhijna. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // 1) Section switching (without dark/light mode)
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        // remove active from all buttons & sections
+        navButtons.forEach((b) => b.classList.remove("active"));
+        sections.forEach((sec) => sec.classList.remove("active"));
+
+        // add active to clicked button & matching section
+        btn.classList.add("active");
+        const id = btn.getAttribute("data-section");
+        const activeSection = document.getElementById(id);
+        if (activeSection) {
+          activeSection.classList.add("active");
+        }
+      });
+    });
+
+    // 2) Skill search filter
+    const skillSearchInput = document.getElementById("skillSearch");
+    const skillChips = document.querySelectorAll("[data-skill]");
+
+    skillSearchInput.addEventListener("input", () => {
+      const query = skillSearchInput.value.trim().toLowerCase();
+
+      skillChips.forEach((chip) => {
+        const skillText = chip.getAttribute("data-skill").toLowerCase();
+        if (!query) {
+          // No search: show everything normally
+          chip.classList.remove("hidden");
+        } else if (skillText.includes(query)) {
+          chip.classList.remove("hidden");
+        } else {
+          chip.classList.add("hidden");
+        }
+      });
+    });
+
+    // 3) Simple typewriter effect for role / title
+    const roleElement = document.getElementById("roleText");
+    const roles = [
+      "B.E Student | Aspiring Software Developer",
+      "Frontend & Java Enthusiast",
+      "Learning DSA in C and SQL"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let typing = true;
+
+    function typeRole() {
+      const currentText = roles[roleIndex];
+
+      if (typing) {
+        roleElement.textContent = currentText.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentText.length) {
+          typing = false;
+          setTimeout(typeRole, 1600); // pause at full text
+          return;
+        }
+      } else {
+        roleElement.textContent = currentText.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          typing = true;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+      }
+      setTimeout(typeRole, typing ? 80 : 40);
+    }
+
+    typeRole();
+
+    // 4) Set current year in footer automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
